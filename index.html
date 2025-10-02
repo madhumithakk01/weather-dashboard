@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <i class="fas fa-cloud-sun"></i>
+                    Weather Dashboard
+                </h1>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="location-btn" id="locationBtn">
+                        <i class="fas fa-location-arrow"></i>
+                        Current Location
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="citySearch" placeholder="Search for a city..." autocomplete="off">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+        </section>
+
+        <!-- Current Weather -->
+        <section class="current-weather" id="currentWeather">
+            <div class="current-info">
+                <div class="location-info">
+                    <h2 class="city-name" id="cityName">Loading...</h2>
+                    <p class="date-time" id="dateTime"></p>
+                </div>
+                <div class="weather-main">
+                    <div class="temperature">
+                        <span class="temp-value" id="currentTemp">--</span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                    <div class="weather-icon">
+                        <img id="weatherIcon" src="" alt="Weather Icon">
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <p class="weather-description" id="weatherDescription">--</p>
+                    <div class="feels-like">
+                        Feels like <span id="feelsLike">--</span>°C
+                    </div>
+                </div>
+            </div>
+            <div class="weather-stats">
+                <div class="stat-item">
+                    <i class="fas fa-eye"></i>
+                    <span class="stat-label">Visibility</span>
+                    <span class="stat-value" id="visibility">-- km</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-tint"></i>
+                    <span class="stat-label">Humidity</span>
+                    <span class="stat-value" id="humidity">--%</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-wind"></i>
+                    <span class="stat-label">Wind</span>
+                    <span class="stat-value" id="windSpeed">-- km/h</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-thermometer-half"></i>
+                    <span class="stat-label">Pressure</span>
+                    <span class="stat-value" id="pressure">-- hPa</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-sun"></i>
+                    <span class="stat-label">UV Index</span>
+                    <span class="stat-value" id="uvIndex">--</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-cloud"></i>
+                    <span class="stat-label">Clouds</span>
+                    <span class="stat-value" id="cloudiness">--%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Forecast Tabs -->
+        <section class="forecast-section">
+            <div class="forecast-tabs">
+                <button class="tab-btn active" data-tab="hourly">
+                    <i class="fas fa-clock"></i>
+                    Hourly
+                </button>
+                <button class="tab-btn" data-tab="weekly">
+                    <i class="fas fa-calendar-week"></i>
+                    5-Day Forecast
+                </button>
+            </div>
+
+            <!-- Hourly Forecast -->
+            <div class="forecast-content active" id="hourlyForecast">
+                <div class="hourly-container" id="hourlyContainer">
+                    <!-- Hourly items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Weekly Forecast -->
+            <div class="forecast-content" id="weeklyForecast">
+                <div class="weekly-container" id="weeklyContainer">
+                    <!-- Weekly items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="errorText">Something went wrong. Please try again.</p>
+            <button class="retry-btn" id="retryBtn">Retry</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

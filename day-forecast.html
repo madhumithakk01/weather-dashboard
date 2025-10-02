@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Weather Forecast</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="day-forecast-page">
+    <!-- Weather Scenery Background -->
+    <div class="weather-scenery" id="weatherScenery">
+        <div class="scenery-overlay"></div>
+        <canvas id="weatherCanvas" class="weather-canvas"></canvas>
+    </div>
+
+    <div class="container day-container">
+        <!-- Header with Navigation -->
+        <header class="header day-header">
+            <div class="header-content">
+                <div class="nav-section">
+                    <button class="back-btn" id="backBtn">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </button>
+                    <h1 class="day-title" id="dayTitle">
+                        <span class="day-name">Loading...</span>
+                        <span class="day-date">--</span>
+                    </h1>
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Weather Display -->
+        <section class="day-weather-main">
+            <div class="weather-hero">
+                <div class="hero-content">
+                    <div class="location-info">
+                        <h2 class="city-name" id="cityName">--</h2>
+                        <p class="country-info" id="countryInfo">--</p>
+                    </div>
+                    
+                    <div class="main-weather-display">
+                        <div class="temperature-section">
+                            <div class="main-temp">
+                                <span class="temp-value" id="mainTemp">--</span>
+                                <span class="temp-unit">°C</span>
+                            </div>
+                            <div class="temp-range">
+                                <span class="high-temp" id="highTemp">--°</span>
+                                <span class="temp-separator">/</span>
+                                <span class="low-temp" id="lowTemp">--°</span>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-icon-section">
+                            <div class="main-weather-icon">
+                                <img id="mainWeatherIcon" src="" alt="Weather Icon">
+                            </div>
+                            <p class="weather-description" id="weatherDescription">--</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Weather Information -->
+        <section class="detailed-weather-info">
+            <div class="weather-cards-grid">
+                <!-- Hourly Timeline -->
+                <div class="weather-card timeline-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-clock"></i>
+                        Hourly Timeline
+                    </h3>
+                    <div class="hourly-timeline" id="hourlyTimeline">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Weather Details -->
+                <div class="weather-card details-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-info-circle"></i>
+                        Weather Details
+                    </h3>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <i class="fas fa-thermometer-half"></i>
+                            <div class="detail-content">
+                                <span class="detail-label">Feels Like</span>
+                                <span class="detail-value" id="feelsLike">--°C</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-tint"></i>
+                            <div class="detail-content">
+                                <span class="detail-label">Humidity</span>
+                                <span class="detail-value" id="humidity">--%</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-wind"></i>
+                            <div class="detail-content">
+                                <span class="detail-label">Wind Speed</span>
+                                <span class="detail-value" id="windSpeed">-- km/h</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-compass"></i>
+                            <div class="detail-content">
+                                <span class="detail-label">Wind Direction</span>
+                                <span class="detail-value" id="windDirection">--</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-gauge"></i>
+                            <div class="detail-content">
+                                <span class="detail-label">Pressure</span>
+                                <span class="detail-value" id="pressure">-- hPa</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-eye"></i>
+                            <div class="detail-content">
+                                <span class="detail-label">Visibility</span>
+                                <span class="detail-value" id="visibility">-- km</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-cloud"></i>
+                            <div class="detail-content">
+                                <span class="detail-label">Cloud Cover</span>
+                                <span class="detail-value" id="cloudCover">--%</span>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-sun"></i>
+                            <div class="detail-content">
+                                <span class="detail-label">UV Index</span>
+                                <span class="detail-value" id="uvIndex">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sun & Moon -->
+                <div class="weather-card sun-moon-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-sun"></i>
+                        Sun & Moon
+                    </h3>
+                    <div class="sun-moon-info">
+                        <div class="sun-info">
+                            <div class="sun-moon-item">
+                                <i class="fas fa-sunrise"></i>
+                                <div class="sun-moon-content">
+                                    <span class="sun-moon-label">Sunrise</span>
+                                    <span class="sun-moon-value" id="sunrise">--:--</span>
+                                </div>
+                            </div>
+                            <div class="sun-moon-item">
+                                <i class="fas fa-sunset"></i>
+                                <div class="sun-moon-content">
+                                    <span class="sun-moon-label">Sunset</span>
+                                    <span class="sun-moon-value" id="sunset">--:--</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="daylight-duration">
+                            <i class="fas fa-clock"></i>
+                            <span class="daylight-label">Daylight Duration</span>
+                            <span class="daylight-value" id="daylightDuration">-- hours</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Alerts -->
+                <div class="weather-card alerts-card" id="alertsCard" style="display: none;">
+                    <h3 class="card-title">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Weather Alerts
+                    </h3>
+                    <div class="alerts-content" id="alertsContent">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather Advice Section -->
+        <section class="weather-advice">
+            <div class="advice-card">
+                <h3 class="advice-title">
+                    <i class="fas fa-lightbulb"></i>
+                    Weather Advice
+                </h3>
+                <div class="advice-content" id="adviceContent">
+                    <!-- Populated by JavaScript based on weather conditions -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation to Other Days -->
+        <section class="day-navigation">
+            <h3 class="nav-title">Other Days</h3>
+            <div class="day-nav-container" id="dayNavContainer">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Loading detailed forecast...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p id="errorText">Something went wrong. Please try again.</p>
+            <button class="retry-btn" id="retryBtn">Retry</button>
+        </div>
+    </div>
+
+    <script src="day-forecast.js"></script>
+</body>
+</html>
